@@ -318,11 +318,11 @@ header{height:60px}
     <p class="tagline" id="heroTag"></p>
     <p class="vip serif" id="heroVip"></p>
     <div class="slideshow" aria-hidden="true">
-      <img class="slide" src="assets/ext-arabiya.jpg" alt="">
-      <img class="slide" src="assets/ext-sireen.jpg" alt="" loading="lazy">
-      <img class="slide" src="assets/ext-muharmi.jpg" alt="" loading="lazy">
-      <img class="slide" src="assets/ext-shaika.jpg" alt="" loading="lazy">
-      <img class="slide" src="assets/ext-salti.jpg" alt="" loading="lazy">
+      <img class="slide" src="assets/ext-arabiya.jpg?v=20261225b" alt="">
+      <img class="slide" src="assets/ext-sireen.jpg?v=20261225b" alt="" loading="lazy">
+      <img class="slide" src="assets/ext-muharmi.jpg?v=20261225b" alt="" loading="lazy">
+      <img class="slide" src="assets/ext-shaika.jpg?v=20261225b" alt="" loading="lazy">
+      <img class="slide" src="assets/ext-salti.jpg?v=20261225b" alt="" loading="lazy">
       <span class="ss-shade"></span>
       <img class="ss-logo" src="assets/emblem.png" alt="">
     </div>
@@ -412,7 +412,7 @@ function render(){
   document.getElementById("buildingsSub").textContent=t().bSub;
   document.getElementById("banners").innerHTML=BUILDINGS.map(function(b,i){
     var types=countsText(b);
-    return '<button class="banner" data-slug="'+b.slug+'"><span class="ph"><img src="assets/ext-'+b.slug+'.jpg" alt="'+esc(b.name[lang])+'" '+(i>1?'loading="lazy"':'')+'><span class="shade"></span><img class="wm" src="assets/emblem.png" alt="" aria-hidden="true"><span class="meta"><span class="idx">0'+(i+1)+' — '+esc(t().building)+'</span><h3 class="serif">'+esc(b.name[lang])+'</h3><div class="where">'+esc(b.area[lang])+' · '+esc(b.land[lang])+'</div><div class="types">'+esc(types)+'</div><span class="cta">'+esc(t().view)+'</span></span></span></button>';
+    return '<button class="banner" data-slug="'+b.slug+'"><span class="ph"><img src="assets/ext-'+b.slug+'.jpg?v=20261225b" alt="'+esc(b.name[lang])+'" '+(i>1?'loading="lazy"':'')+'><span class="shade"></span><img class="wm" src="assets/emblem.png" alt="" aria-hidden="true"><span class="meta"><span class="idx">0'+(i+1)+' — '+esc(t().building)+'</span><h3 class="serif">'+esc(b.name[lang])+'</h3><div class="where">'+esc(b.area[lang])+' · '+esc(b.land[lang])+'</div><div class="types">'+esc(types)+'</div><span class="cta">'+esc(t().view)+'</span></span></span></button>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll(".banner"),function(el){el.addEventListener("click",function(){openBuilding(el.getAttribute("data-slug"))})});
   if(current){if(currentUnit)renderUnit(current,currentUnit,currentUnitNo);else renderDetail(current)}
@@ -491,7 +491,7 @@ function unitNum(u){var n=parseInt(String(u).replace(/^[GM]/,""),10);return isNa
 var currentUnitNo=null;
 function renderDetail(b){
   var html='<div class="back-row"><button class="back-btn" id="backBtn"><span class="bk-arrow">‹</span>'+esc(t().back)+'</button><button class="share-btn" id="shareBtn">'+SHARE_ICON+esc(SHARE[lang]||SHARE.en)+'</button></div>'+
-  '<div class="d-hero"><div class="ph"><img id="dHeroImg" src="assets/ext-'+b.slug+'.jpg" alt="'+esc(b.name[lang])+'"></div><div class="shade"></div><img class="wm" src="assets/emblem.png" alt="" aria-hidden="true"><div class="meta"><h2 class="serif">'+esc(b.name[lang])+'</h2><div class="where">'+esc(b.area[lang])+' · '+esc(b.land[lang])+'</div><div class="where">'+esc(countsText(b))+'</div></div></div>'+
+  '<div class="d-hero"><div class="ph"><img id="dHeroImg" src="assets/ext-'+b.slug+'.jpg?v=20261225b" alt="'+esc(b.name[lang])+'"></div><div class="shade"></div><img class="wm" src="assets/emblem.png" alt="" aria-hidden="true"><div class="meta"><h2 class="serif">'+esc(b.name[lang])+'</h2><div class="where">'+esc(b.area[lang])+' · '+esc(b.land[lang])+'</div><div class="where">'+esc(countsText(b))+'</div></div></div>'+
   '<div class="d-wrap"><p class="d-desc">'+esc(DESCS[b.slug][lang])+'</p><p class="d-counts serif">'+esc(countsText(b))+'</p>'+
   '<a class="map-card" href="'+b.map+'" target="_blank" rel="noopener"><img src="assets/map-'+b.slug+'.jpg" alt="'+esc(b.name[lang])+' — '+esc(b.area[lang])+'" loading="lazy"><img class="wm" src="assets/emblem.png" alt="" aria-hidden="true"><span class="map-cta">📍 '+esc(t().openMaps)+'</span></a><div class="osm">© OpenStreetMap contributors</div>';
   var models=modelsOf(b);
@@ -513,7 +513,7 @@ function renderDetail(b){
   document.getElementById("detail").innerHTML=html;
   document.getElementById("backBtn").addEventListener("click",goBack);
   document.getElementById("shareBtn").addEventListener("click",shareCurrent);
-  document.getElementById("dHeroImg").addEventListener("click",function(){openLightbox(["assets/ext-"+b.slug+".jpg"],0,b.name[lang]+" · "+b.area[lang])});
+  document.getElementById("dHeroImg").addEventListener("click",function(){openLightbox(["assets/ext-"+b.slug+".jpg?v=20261225b"],0,b.name[lang]+" · "+b.area[lang])});
   Array.prototype.forEach.call(document.querySelectorAll(".unit-card"),function(el){
     el.addEventListener("click",function(){
       var m=models.filter(function(x){return x.model===el.getAttribute("data-model")&&x.type===el.getAttribute("data-type")})[0];
@@ -708,7 +708,7 @@ function initFromHash(){
       }
       if(parts[3]==="photo"||parts[5]==="photo"){
         var under=stack[stack.length-1];
-        var list=m?m.files.map(function(f){return "assets/"+f}):["assets/ext-"+b.slug+".jpg"];
+        var list=m?m.files.map(function(f){return "assets/"+f}):["assets/ext-"+b.slug+".jpg?v=20261225b"];
         var idx=Math.max(0,Math.min(list.length-1,(parseInt(parts[parts.length-1],10)||1)-1));
         var cap=m?b.name[lang]+" · "+t().apt+" "+parts[4]:b.name[lang]+" · "+b.area[lang];
         stack.push({view:"lightbox",list:list,i:idx,cap:cap,lang:lang,under:under,underKey:viewKey(under)});
