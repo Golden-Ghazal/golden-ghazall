@@ -8,7 +8,7 @@
 <title>الغزال الذهبي للاستثمار العقاري | Golden Ghazal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=El+Messiri:wght@400;500;600;700&family=Reem+Kufi+Ink&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--black:#070605;--coal:#100d09;--gold:#d4af37;--gold2:#e8c56e;--ivory:#f3ead6;--muted:#b8ab8d;--line:rgba(212,175,55,.28)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -400,6 +400,57 @@ header,.back-row{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0
 #welcome{gap:.6rem}
 #welcome .logo{height:min(222px,24dvh)}
 @media (max-height:760px){#welcome .logo{height:min(180px,21dvh)}}
+
+/* ===== Luxury typeface =====
+   Tajawal (plain geometric sans) and Amiri are replaced throughout by
+   El Messiri — a flared, serif-like Arabic display face in the spirit
+   of luxury hotel / jewellery branding — for the brand name, owner
+   name, headings, buttons and body text alike. Its dots on ب and ي are
+   large diamonds sitting close under the baseline, and the tall line
+   boxes with bottom padding from the dots fix above are kept, so the
+   dots stay fully inside the gold-painted area and clearly visible.
+   Latin display text keeps Cinzel (Trajan-style capitals); Cyrillic
+   falls through to Cormorant Garamond, other scripts to system fonts,
+   exactly as before. */
+body{font-family:"El Messiri","Tajawal",system-ui,sans-serif;font-weight:500}
+.serif{font-family:"El Messiri","Cormorant Garamond","Tajawal",serif;font-weight:700}
+html[dir="ltr"] .serif{font-family:"Cinzel","Cormorant Garamond","El Messiri",serif}
+.logo-name,html[dir="rtl"] .hero h1{font-family:"El Messiri","Tajawal",serif;font-weight:700}
+.logo-name{font-size:clamp(3.2rem,10.5vw,4.6rem);line-height:1.5;padding:.06em .18em .26em;margin-top:-.38rem;margin-bottom:-.46rem}
+.hero h1{font-size:clamp(2.9rem,8vw,4.6rem);line-height:1.55;padding:.04em .14em .24em}
+.logo-owner,.hero .owner{font-family:"El Messiri","Tajawal",serif;font-weight:700}
+#welcome .welcome-line{font-weight:600}
+.hero .welcome,.hero .vip{font-weight:600}
+.d-types{font-weight:600}
+#welcome .welcome-en,footer .f-sub{font-family:"Cinzel","Cormorant Garamond",serif;font-weight:600}
+.lang-grid button{font-weight:600;font-size:1rem;padding-inline:.2rem;white-space:nowrap}
+header .brand .b-name{font-size:1.3rem;line-height:1.35}
+header .brand .b-sub{font-weight:600}
+.d-desc{font-weight:400}
+.banner .types{font-weight:500}
+/* Room for the larger display title on the language screen */
+#welcome{gap:.5rem}
+#welcome .logo{height:min(205px,23dvh)}
+@media (max-height:760px){
+#welcome .logo{height:min(172px,20dvh)}
+.logo-name{font-size:clamp(2.6rem,9vw,3.6rem)}
+}
+
+/* ===== Brand title in Reem Kufi Ink (كوفي محبّر) =====
+   The calligraphic Kufi face chosen for the brand name itself, on the
+   language (welcome) screen and as the hero title after entering.
+   Everything else keeps El Messiri / Cinzel. Reem Kufi Ink ships in a
+   single weight, so 400 avoids synthetic bold thickening its ink
+   strokes. Its ب / ي dots and the ي tail sit well below the baseline,
+   so both titles keep a tall line box with generous bottom padding —
+   the dots stay inside the gold-painted area and fully visible, with
+   negative margins only compensating the extra height. */
+#welcome .logo-name,html[dir="rtl"] .hero h1{font-family:"Reem Kufi Ink","El Messiri","Tajawal",serif;font-weight:400;letter-spacing:0;overflow:visible}
+.logo-name{font-size:clamp(3rem,10vw,4.4rem);line-height:1.65;padding:.08em .18em .34em;margin-top:-.35rem;margin-bottom:-.55rem}
+html[dir="rtl"] .hero h1{font-size:clamp(2.7rem,7.6vw,4.4rem);line-height:1.65;padding:.06em .16em .34em;margin-top:-.3em;margin-bottom:-.38em}
+@media (max-height:760px){
+.logo-name{font-size:clamp(2.5rem,8.6vw,3.4rem)}
+}
 </style>
 </head>
 <body class="welcome-open">
