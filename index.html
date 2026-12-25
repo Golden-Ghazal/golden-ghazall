@@ -278,11 +278,24 @@ header{height:60px}
 #home.hero-in .hero .rule{animation:dropIn 1.3s cubic-bezier(.22,.8,.3,1) 1.22s both}
 #home.hero-in .intro p{animation:dropIn 1.4s cubic-bezier(.22,.8,.3,1) 1.30s both}
 @media (prefers-reduced-motion:reduce){#welcome .logo,#welcome .welcome-line,#welcome .welcome-en,#welcome .welcome-rule,#welcome .welcome-sub,#welcome .lang-grid,#home.hero-in .hero img.emblem,#home.hero-in .hero .welcome,#home.hero-in .hero h1,#home.hero-in .hero .tagline,#home.hero-in .hero .vip,#home.hero-in .hero .slideshow,#home.hero-in .hero .rule,#home.hero-in .intro p{animation:none!important}}
+
+/* ===== Logo blended into the backdrop: transparent PNG in the same
+   black/gold colours, no black rectangle, whole emblem incl. the tower
+   tip always inside the frame. Height-capped so the welcome screen fits
+   a phone without the top being clipped by centred overflow. ===== */
+#welcome{justify-content:center;justify-content:safe center;gap:.75rem}
+#welcome .logo{width:auto;height:min(320px,34dvh);max-width:74vw;flex:none;mix-blend-mode:normal;object-fit:contain}
+@media (max-height:760px){
+#welcome{gap:.55rem;padding-top:1.1rem}
+#welcome .logo{height:min(250px,30dvh)}
+#welcome .welcome-line{font-size:clamp(1.25rem,4.6vw,1.7rem)}
+.lang-grid button{padding:.62rem .4rem}
+}
 </style>
 </head>
 <body>
 <div id="welcome" role="dialog" aria-label="Welcome">
-  <img class="logo" src="assets/logo.jpg" alt="الغزال الذهبي للاستثمار العقاري — Golden Ghazall Real Estate Investment">
+  <img class="logo" src="assets/logo.png" alt="الغزال الذهبي للاستثمار العقاري — Golden Ghazall Real Estate Investment">
   <p class="welcome-line serif">أهلاً وسهلاً بكم في الغزال الذهبي للاستثمار العقاري</p>
   <p class="welcome-en">Welcome to Golden Ghazall Real Estate Investment</p>
   <div class="rule welcome-rule"><span>◆</span></div>
