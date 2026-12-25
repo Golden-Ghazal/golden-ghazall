@@ -451,6 +451,45 @@ html[dir="rtl"] .hero h1{font-size:clamp(2.7rem,7.6vw,4.4rem);line-height:1.65;p
 @media (max-height:760px){
 .logo-name{font-size:clamp(2.5rem,8.6vw,3.4rem)}
 }
+
+/* ===== Owner name «موفق غزال» in the same Reem Kufi Ink =====
+   Everywhere the Arabic owner name appears — welcome screen, hero,
+   header, footer and building/unit detail heroes — it now matches the
+   brand title's calligraphic Kufi face. Scoped to rtl (Arabic/Urdu)
+   so other languages keep their existing faces. Single weight 400,
+   sizes raised a little since Kufi Ink reads smaller, tall line boxes
+   with padding so the tall ascenders and the dots of ف / ق / غ are
+   never clipped. */
+.logo-owner,html[dir="rtl"] .hero .owner,html[dir="rtl"] header .brand .b-sub,html[dir="rtl"] .f-owner,html[dir="rtl"] .d-hero .owner-line{font-family:"Reem Kufi Ink","El Messiri","Tajawal",serif;font-weight:400;letter-spacing:0;overflow:visible}
+.logo-owner{font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.55;padding:.10em .15em .20em;margin-top:-.30rem;margin-bottom:-.34rem}
+html[dir="rtl"] .hero .owner{font-size:clamp(1.9rem,5.6vw,2.6rem);line-height:1.55;padding:.08em .12em .16em;margin-top:-.1rem;margin-bottom:-.18rem}
+.logo-owner::before,.logo-owner::after,.hero .owner::before,.hero .owner::after{font-size:.42em;vertical-align:.3em}
+html[dir="rtl"] header .brand .b-sub{font-size:1.05rem;line-height:1.5}
+html[dir="rtl"] .f-owner{font-size:1.55rem;line-height:1.55;padding:.06em .1em .12em;margin-top:.15rem}
+html[dir="rtl"] .d-hero .owner-line{font-size:1.5rem;line-height:1.55;padding:.05em .05em .1em}
+@media (max-height:760px){
+.logo-owner{font-size:clamp(1.6rem,5.2vw,2.1rem)}
+}
+
+/* ◆ stars on both sides of the owner name everywhere it appears */
+header .brand .b-sub::before,header .brand .b-sub::after,.f-owner::before,.f-owner::after,.d-hero .owner-line::before,.d-hero .owner-line::after{content:"◆";font-size:.42em;vertical-align:.3em;margin:0 .55em;color:var(--gold)}
+header .brand .b-sub::before,header .brand .b-sub::after{margin:0 .4em}
+
+/* ===== Reem Kufi Ink, self-hosted and gold =====
+   The Google-hosted Reem Kufi Ink is a colour font (black/red ink), so
+   on this black page it would not read gold — and it only arrives if
+   the visitor's network reaches Google Fonts. This self-hosted copy
+   (same OFL face, colour layers removed) renders in the CSS colour,
+   so the brand title and «موفق غزال» are always the Kufi letterforms
+   in gold, stars included. */
+@font-face{font-family:"Reem Kufi Ink Gold";src:url(assets/reem-kufi-ink-gold.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+#welcome .logo-name,html[dir="rtl"] .hero h1,#welcome .logo-owner,html[dir="rtl"] .hero .owner,html[dir="rtl"] header .brand .b-sub,html[dir="rtl"] .f-owner,html[dir="rtl"] .d-hero .owner-line{font-family:"Reem Kufi Ink Gold","Reem Kufi Ink","El Messiri","Tajawal",serif;font-weight:400}
+#welcome .logo-owner,html[dir="rtl"] .hero .owner,html[dir="rtl"] header .brand .b-sub,html[dir="rtl"] .f-owner,html[dir="rtl"] .d-hero .owner-line{color:#e8c56e;-webkit-text-fill-color:#e8c56e}
+.logo-owner::before,.logo-owner::after,.hero .owner::before,.hero .owner::after,header .brand .b-sub::before,header .brand .b-sub::after,.f-owner::before,.f-owner::after,.d-hero .owner-line::before,.d-hero .owner-line::after{color:#d4af37;-webkit-text-fill-color:#d4af37}
+
+/* Phone number: plain text with a small gold call icon beside it */
+.logo-phone,.hero .phone{display:flex;align-items:center;justify-content:center;gap:.45em}
+.logo-phone svg,.hero .phone svg{width:.95em;height:.95em;flex:none;color:#d4af37}
 </style>
 </head>
 <body class="welcome-open">
@@ -458,7 +497,7 @@ html[dir="rtl"] .hero h1{font-size:clamp(2.7rem,7.6vw,4.4rem);line-height:1.65;p
   <img class="logo" src="assets/emblem.webp" alt="" fetchpriority="high" decoding="async">
   <p class="logo-name serif" dir="rtl">الغزال الذهبي</p>
   <p class="logo-owner serif" dir="rtl">موفق غزال</p>
-  <p class="logo-phone" dir="ltr">+971585800215</p>
+  <p class="logo-phone" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+971585800215</span></p>
   <p class="welcome-line serif">أهلاً وسهلاً بكم في الغزال الذهبي للاستثمار العقاري</p>
   <p class="welcome-en">Welcome to Golden Ghazal Real Estate Investment</p>
   <div class="rule welcome-rule"><span>◆</span></div>
@@ -479,7 +518,7 @@ html[dir="rtl"] .hero h1{font-size:clamp(2.7rem,7.6vw,4.4rem);line-height:1.65;p
     <p class="welcome serif" id="heroWelcome"></p>
     <h1 class="serif" id="heroTitle"></h1>
     <p class="owner serif" id="heroOwner">موفق غزال</p>
-    <p class="phone" dir="ltr">+971585800215</p>
+    <p class="phone" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+971585800215</span></p>
     <p class="tagline" id="heroTag"></p>
     <p class="vip serif" id="heroVip"></p>
     <div class="slideshow" aria-hidden="true">
