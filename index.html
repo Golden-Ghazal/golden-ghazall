@@ -364,9 +364,28 @@ html[dir="rtl"] header .brand .b-sub{letter-spacing:0}
 .slideshow.ss-on .slide:nth-child(5){animation-delay:20s}
 @media (prefers-reduced-motion:reduce){.slideshow.ss-on .slide{animation:none!important}.slideshow.ss-on .slide:first-child{opacity:1}}
 #welcome:not(.gone)~main .slideshow .slide,#welcome:not(.gone)~main .ss-logo,#welcome:not(.gone)~main .proj-render,#welcome:not(.gone)~main .proj-ph::after,#welcome:not(.gone)~main .proj-logo,#welcome:not(.gone)~main .hero img.emblem,#welcome:not(.gone)~main .hero h1,#welcome:not(.gone)~main .section-head h2{animation-play-state:paused!important}
+
+/* ===== Scroll-glitch fix =====
+   The language screen is a fixed overlay, but the page behind it stayed
+   scrollable: swiping on the language screen scrolled the home page
+   underneath, and on Android the fixed overlay's repaint lagged behind
+   the scroll, so building photos showed through at the bottom edge.
+   While the language screen is open the page behind it is now locked
+   (no scrolling, scroll-chaining contained inside the overlay) and not
+   painted at all, so there is nothing behind it that can show through.
+   The sticky bars also drop backdrop-filter blur — another Android
+   repaint glitch that lets photos flicker through while scrolling —
+   for a solid background in the same colour. */
+body.welcome-open{overflow:hidden}
+body.welcome-open header,body.welcome-open main,body.welcome-open footer{display:none!important}
+#welcome{height:100dvh;background-color:var(--black);overscroll-behavior:contain;transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#welcome.gone{transform:scale(1.035) translateZ(0)}
+header,.back-row{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0a0806}
+.banner .ph,.d-hero .ph,.slideshow,.project-card .proj-ph{contain:paint}
+.banner .ph>img:not(.wm),.d-hero .ph img:not(.wm),.slideshow .slide,.proj-slide,.proj-render{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 </style>
 </head>
-<body>
+<body class="welcome-open">
 <div id="welcome" role="dialog" aria-label="Welcome">
   <img class="logo" src="assets/emblem.webp" alt="" fetchpriority="high" decoding="async">
   <p class="logo-name serif" dir="rtl">الغزال الذهبي</p>
@@ -826,13 +845,20 @@ function goBack(steps){
   for(var k=0;k<steps&&navStack.length>1;k++)st=navStack.pop(),st=navStack[navStack.length-1];
   if(st)applyState(st);
 }
+/* Show/hide the language screen together with the scroll lock on the
+   page behind it (body.welcome-open), so building photos can never
+   scroll or paint through underneath it. */
+function setWelcomeOpen(open){
+  document.getElementById("welcome").classList.toggle("gone",!open);
+  document.body.classList.toggle("welcome-open",open);
+}
 function applyState(st){
   if(!st||!st.view)st={view:"welcome",lang:lang};
   var prevView=curState.view,langChanged=!!(st.lang&&st.lang!==lang);
   if(st.lang)lang=st.lang;
   curState=st;
   if(st.view==="lightbox"){
-    document.getElementById("welcome").classList.add("gone");
+    setWelcomeOpen(false);
     if(st.under&&renderedKey!==st.underKey)applyState(st.under),curState=st;
     lb.list=st.list||[];lb.i=st.i||0;lb.cap=st.cap||"";
     lbEl.classList.add("open");document.body.style.overflow="hidden";lbShow();
@@ -841,13 +867,14 @@ function applyState(st){
   }
   closeLightboxUI();
   if(st.view==="welcome"){
-    document.getElementById("welcome").classList.remove("gone");
+    setWelcomeOpen(true);
+    window.scrollTo(0,0);
     queueVideoUpdate();
     /* Reset so the descent replays next time the front page is entered. */
     document.getElementById("home").classList.remove("hero-in");
     return;
   }
-  document.getElementById("welcome").classList.add("gone");
+  setWelcomeOpen(false);
   var key=viewKey(st);
   if(renderedKey===key&&!langChanged&&prevView!=="welcome"){
     /* Returning from the photo view: keep the page exactly as it was. */
