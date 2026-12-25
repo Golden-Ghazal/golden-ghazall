@@ -8,7 +8,7 @@
 <title>الغزال الذهبي للاستثمار العقاري | Golden Ghazall</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--black:#070605;--coal:#100d09;--gold:#d4af37;--gold2:#e8c56e;--ivory:#f3ead6;--muted:#b8ab8d;--line:rgba(212,175,55,.28)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -346,11 +346,26 @@ header{height:60px}
 .hero .tagline{line-height:1.9;margin-top:.35rem;font-weight:500}
 /* Arabic hero title in extra-bold Tajawal: large, unmistakable dots on ب and ي */
 html[dir="rtl"] .hero h1{font-family:"Tajawal",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+
+/* ===== Owner name on every page + lighter motion off-screen ===== */
+header .brand .b-sub{font-size:.8rem;letter-spacing:.1em;text-transform:none;color:var(--gold2);font-weight:700}
+html[dir="rtl"] header .brand .b-sub{letter-spacing:0}
+.f-owner{color:var(--gold2);font-size:1.15rem;font-weight:800;margin-top:.35rem}
+.d-hero .owner-line{font-weight:800;color:var(--gold2)}
+.banner:not(.inview) .ph>img:not(.wm),.banner:not(.inview) .ph::after,.project-card:not(.inview) .proj-ph::after,.project-card:not(.inview) .proj-render,.project-card:not(.inview) .proj-logo,.slideshow:not(.inview) .slide,.slideshow:not(.inview) .ss-logo{animation-play-state:paused}
+.slideshow .slide{animation:none}
+.slideshow.ss-on .slide{animation:slideFade 25s ease-in-out infinite}
+.slideshow.ss-on .slide:nth-child(2){animation-delay:5s}
+.slideshow.ss-on .slide:nth-child(3){animation-delay:10s}
+.slideshow.ss-on .slide:nth-child(4){animation-delay:15s}
+.slideshow.ss-on .slide:nth-child(5){animation-delay:20s}
+@media (prefers-reduced-motion:reduce){.slideshow.ss-on .slide{animation:none!important}.slideshow.ss-on .slide:first-child{opacity:1}}
+#welcome:not(.gone)~main .slideshow .slide,#welcome:not(.gone)~main .ss-logo,#welcome:not(.gone)~main .proj-render,#welcome:not(.gone)~main .proj-ph::after,#welcome:not(.gone)~main .proj-logo,#welcome:not(.gone)~main .hero img.emblem,#welcome:not(.gone)~main .hero h1,#welcome:not(.gone)~main .section-head h2{animation-play-state:paused!important}
 </style>
 </head>
 <body>
 <div id="welcome" role="dialog" aria-label="Welcome">
-  <img class="logo" src="assets/emblem.png" alt="">
+  <img class="logo" src="assets/emblem.webp" alt="" fetchpriority="high" decoding="async">
   <p class="logo-name serif" dir="rtl">الغزال الذهبي</p>
   <p class="logo-owner serif" dir="rtl">موفق غزال</p>
   <p class="logo-phone" dir="ltr">+971585800215</p>
@@ -362,28 +377,28 @@ html[dir="rtl"] .hero h1{font-family:"Tajawal",system-ui,sans-serif;font-weight:
 </div>
 <header>
   <button class="brand" id="brandBtn" aria-label="Golden Ghazall">
-    <img src="assets/emblem.png" alt="">
-    <span><span class="b-name serif" id="brandName">الغزال الذهبي</span><br><span class="b-sub">Golden Ghazall</span></span>
+    <img src="assets/emblem.webp" alt="" decoding="async">
+    <span><span class="b-name serif" id="brandName">الغزال الذهبي</span><br><span class="b-sub" id="brandOwner">موفق غزال</span></span>
   </button>
   <select id="langSelect" aria-label="Language"></select>
 </header>
 <main id="home">
   <div class="back-row home-back"><button class="back-btn" id="homeBackBtn"><span class="bk-arrow">‹</span><span id="homeBackLbl">رجوع</span></button><button class="share-btn" id="homeShareBtn"><span id="homeShareLbl">مشاركة</span></button></div>
   <section class="hero">
-    <img class="emblem" src="assets/emblem.png" alt="">
+    <img class="emblem" src="assets/emblem.webp" alt="" decoding="async">
     <p class="welcome serif" id="heroWelcome"></p>
     <h1 class="serif" id="heroTitle"></h1>
-    <p class="owner serif" dir="rtl">موفق غزال</p>
+    <p class="owner serif" id="heroOwner">موفق غزال</p>
     <p class="tagline" id="heroTag"></p>
     <p class="vip serif" id="heroVip"></p>
     <div class="slideshow" aria-hidden="true">
-      <img class="slide" src="assets/ext-arabiya.jpg?v=20261225b" alt="">
-      <img class="slide" src="assets/ext-sireen.jpg?v=20261225b" alt="" loading="lazy">
-      <img class="slide" src="assets/ext-muharmi.jpg?v=20261225b" alt="" loading="lazy">
-      <img class="slide" src="assets/ext-shaika.jpg?v=20261225b" alt="" loading="lazy">
-      <img class="slide" src="assets/ext-salti.jpg?v=20261225b" alt="" loading="lazy">
+      <img class="slide" data-src="assets/ext-arabiya.jpg?v=20261225b" alt="" decoding="async" fetchpriority="low">
+      <img class="slide" data-src="assets/ext-sireen.jpg?v=20261225b" alt="" decoding="async" fetchpriority="low">
+      <img class="slide" data-src="assets/ext-muharmi.jpg?v=20261225b" alt="" decoding="async" fetchpriority="low">
+      <img class="slide" data-src="assets/ext-shaika.jpg?v=20261225b" alt="" decoding="async" fetchpriority="low">
+      <img class="slide" data-src="assets/ext-salti.jpg?v=20261225b" alt="" decoding="async" fetchpriority="low">
       <span class="ss-shade"></span>
-      <img class="ss-logo" src="assets/emblem.png" alt="">
+      <img class="ss-logo" src="assets/emblem.webp" alt="" loading="lazy" decoding="async">
     </div>
     <div class="rule"><span>◆</span></div>
   </section>
@@ -393,30 +408,31 @@ html[dir="rtl"] .hero h1{font-family:"Tajawal",system-ui,sans-serif;font-weight:
   <div class="projects">
     <button class="project-card" id="project1Card">
       <span class="proj-ph">
-        <video class="proj-video" src="assets/project1.mp4" poster="assets/project1-a.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <video class="proj-video" data-src="assets/project1.mp4" poster="assets/project1-a.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
         <span class="shade"></span>
-        <span class="meta"><img class="proj-logo" src="assets/emblem.png" alt="" aria-hidden="true"><span class="idx" id="project1Idx"></span><h3 class="serif" id="project1Title"></h3><span class="where" id="project1Where"></span></span>
+        <span class="meta"><img class="proj-logo" src="assets/emblem.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"><span class="idx" id="project1Idx"></span><h3 class="serif" id="project1Title"></h3><span class="where" id="project1Where"></span></span>
       </span>
     </button>
     <button class="project-card" id="project2Card">
       <span class="proj-ph">
-        <video class="proj-video" src="assets/project2.mp4" poster="assets/project2-render.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-        <img class="proj-render" src="assets/project2-render.jpg" alt="" loading="lazy" aria-hidden="true">
+        <video class="proj-video" data-src="assets/project2.mp4" poster="assets/project2-render.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <img class="proj-render" src="assets/project2-render.jpg" alt="" loading="lazy" decoding="async" fetchpriority="low" aria-hidden="true">
         <span class="shade"></span>
-        <span class="meta"><img class="proj-logo" src="assets/emblem.png" alt="" aria-hidden="true"><span class="idx" id="project2Idx"></span><h3 class="serif" id="project2Title"></h3><span class="where" id="project2Where"></span><span class="approx" id="project2Approx"></span></span>
+        <span class="meta"><img class="proj-logo" src="assets/emblem.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"><span class="idx" id="project2Idx"></span><h3 class="serif" id="project2Title"></h3><span class="where" id="project2Where"></span><span class="approx" id="project2Approx"></span></span>
       </span>
     </button>
   </div>
 </main>
 <main id="detail"></main>
 <footer>
-  <img src="assets/emblem.png" alt="">
-  <div class="f-name serif" id="footName"></div>
+  <img src="assets/emblem.webp" alt="" loading="lazy" decoding="async">
+  <div class="f-name serif" id="footName">الغزال الذهبي</div>
+  <div class="f-owner" id="footOwner">موفق غزال</div>
   <div class="f-sub">Golden Ghazall · Real Estate Investment</div>
 </footer>
 <div id="toast" role="status"></div>
 <div id="lightbox" role="dialog" aria-modal="true">
-  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""><img class="wm" src="assets/emblem.png" alt="" aria-hidden="true"></div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""><img class="wm" src="assets/emblem.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
   <div class="lb-bar">
     <div class="grp"><button class="lb-btn lb-back" id="lbBackBtn" aria-label="Back"><span>‹</span><span id="lbBackLbl">رجوع</span></button><button class="lb-btn" id="lbPrev" aria-label="Previous">‹</button><button class="lb-btn" id="lbNext" aria-label="Next">›</button></div>
     <div class="lb-cap" id="lbCap"></div>
@@ -426,15 +442,15 @@ html[dir="rtl"] .hero h1{font-family:"Tajawal",system-ui,sans-serif;font-weight:
 <script>
 var LANGS=[{code:"ar",label:"العربية",dir:"rtl"},{code:"en",label:"English",dir:"ltr"},{code:"ru",label:"Русский",dir:"ltr"},{code:"hi",label:"हिन्दी",dir:"ltr"},{code:"ur",label:"اردو",dir:"rtl"},{code:"fr",label:"Français",dir:"ltr"},{code:"es",label:"Español",dir:"ltr"},{code:"zh",label:"中文",dir:"ltr"},{code:"uk",label:"Українська",dir:"ltr"}];
 var UI={
-ar:{name:"الغزال الذهبي",welcome:"أهلاً وسهلاً بكم في الغزال الذهبي للاستثمار العقاري",tag:"للاستثمار العقاري - عنوان الفخامة في عجمان",vip:"شقق مفروشة فندقية VIP فاخرة",bTitle:"صروحنا السكنية",bSub:"صروح في أرقى أحياء عجمان — تفضّل باختيار بناية لتجول في صورها وتكتشف موقعها",view:"تفضّل بالدخول",back:"العودة إلى الصروح",openMaps:"افتح الموقع في خرائط Google",studio:"استديو",bhk1:"غرفة وصالة",bhk2:"غرفتين وصالة",photos:"صورة",building:"بناية",apt:"شقة",apts:"شقة",sApartments:"شقق",viewUnit:"شاهد الصور",backBuilding:"العودة إلى البناية",unitsTitle:"الشقق",unitsSub:"كل شقة ببطاقتها، مرتبة حسب الطوابق والأرقام — اختر شقة لتجول في صورها",model:"نموذج",models:"نماذج",sModels:"نموذجًا",unitsLabel:"الشقق"},
-en:{name:"Golden Ghazall",welcome:"A warm welcome to Golden Ghazall Real Estate Investment",tag:"Real Estate Investment · The Address of Luxury in Ajman",vip:"Luxury VIP Furnished Hotel Apartments",bTitle:"Our Residences",bSub:"Residences in Ajman's finest districts — choose a building to wander through its photographs and discover its location",view:"Step inside",back:"Back to the residences",openMaps:"Open location in Google Maps",studio:"Studio",bhk1:"One bedroom",bhk2:"Two bedrooms",photos:"photos",building:"Building",apt:"Apartment",apts:"apartments",sApartments:"Apartments",viewUnit:"View photos",backBuilding:"Back to the building",unitsTitle:"The Apartments",unitsSub:"Each apartment on its own card, arranged by floor and number — choose one to browse its photos",model:"Model",models:"models",sModels:"Models",unitsLabel:"Apartments"},
-ru:{name:"Golden Ghazall",welcome:"Добро пожаловать в Golden Ghazall — инвестиции в недвижимость",tag:"Инвестиции в недвижимость · Адрес роскоши в Аджмане",vip:"Роскошные меблированные апартаменты VIP отельного типа",bTitle:"Наши резиденции",bSub:"Резиденции в лучших районах Аджмана — выберите здание, чтобы прогуляться по его фотографиям и узнать расположение",view:"Войдите внутрь",back:"Назад к резиденциям",openMaps:"Открыть в Google Maps",studio:"Студия",bhk1:"Одна спальня",bhk2:"Две спальни",photos:"фото",building:"Здание",apt:"Квартира",apts:"квартир",sApartments:"Квартир",viewUnit:"Смотреть фото",backBuilding:"Назад к зданию",unitsTitle:"Квартиры",unitsSub:"Каждая квартира отдельной карточкой, по этажам и номерам — выберите, чтобы посмотреть фото",model:"Модель",models:"моделей",sModels:"Моделей",unitsLabel:"Квартиры"},
-hi:{name:"Golden Ghazall",welcome:"Golden Ghazall रियल एस्टेट इन्वेस्टमेंट में आपका हार्दिक स्वागत है",tag:"रियल एस्टेट निवेश · अजमान में विलासिता का पता",vip:"शानदार VIP सुसज्जित होटल अपार्टमेंट",bTitle:"हमारे आवास",bSub:"अजमान के बेहतरीन इलाकों में आवास — तस्वीरों में घूमने और स्थान जानने के लिए एक इमारत चुनें",view:"अंदर पधारें",back:"आवासों पर वापस",openMaps:"Google Maps में स्थान खोलें",studio:"स्टूडियो",bhk1:"एक बेडरूम",bhk2:"दो बेडरूम",photos:"तस्वीरें",building:"इमारत",apt:"अपार्टमेंट",apts:"अपार्टमेंट",sApartments:"अपार्टमेंट",viewUnit:"तस्वीरें देखें",backBuilding:"इमारत पर वापस",unitsTitle:"अपार्टमेंट",unitsSub:"हर अपार्टमेंट अपने कार्ड पर, मंज़िल और नंबर के क्रम में — तस्वीरें देखने के लिए चुनें",model:"मॉडल",models:"मॉडल",sModels:"मॉडल",unitsLabel:"अपार्टमेंट"},
-ur:{name:"الغزال الذهبي",welcome:"الغزال الذهبي رئیل اسٹیٹ انویسٹمنٹ میں خوش آمدید",tag:"ریل اسٹیٹ انویسٹمنٹ · عجمان میں شان و شوکت کا پتہ",vip:"شاندار VIP فرنشڈ ہوٹل اپارٹمنٹس",bTitle:"ہماری رہائش گاہیں",bSub:"عجمان کے بہترین علاقوں میں رہائش گاہیں — تصاویر کی سیر اور مقام جاننے کے لیے ایک عمارت منتخب کریں",view:"اندر تشریف لائیں",back:"رہائش گاہوں پر واپس",openMaps:"Google Maps میں مقام کھولیں",studio:"اسٹوڈیو",bhk1:"ایک بیڈروم",bhk2:"دو بیڈروم",photos:"تصاویر",building:"عمارت",apt:"اپارٹمنٹ",apts:"اپارٹمنٹس",sApartments:"اپارٹمنٹس",viewUnit:"تصاویر دیکھیں",backBuilding:"عمارت پر واپس",unitsTitle:"اپارٹمنٹس",unitsSub:"ہر اپارٹمنٹ اپنے کارڈ پر، منزل اور نمبر کی ترتیب سے — تصاویر دیکھنے کے لیے منتخب کریں",model:"ماڈل",models:"ماڈلز",sModels:"ماڈلز",unitsLabel:"اپارٹمنٹس"},
-fr:{name:"Golden Ghazall",welcome:"Bienvenue à Golden Ghazall — Investissement immobilier",tag:"Investissement immobilier · L'adresse du luxe à Ajman",vip:"Appartements hôteliers meublés VIP de luxe",bTitle:"Nos résidences",bSub:"Des résidences dans les plus beaux quartiers d'Ajman — choisissez un immeuble pour parcourir ses photographies et découvrir son emplacement",view:"Entrez, je vous prie",back:"Retour aux résidences",openMaps:"Ouvrir dans Google Maps",studio:"Studio",bhk1:"Une chambre",bhk2:"Deux chambres",photos:"photos",building:"Immeuble",apt:"Appartement",apts:"appartements",sApartments:"Appartements",viewUnit:"Voir les photos",backBuilding:"Retour à l'immeuble",unitsTitle:"Les appartements",unitsSub:"Chaque appartement sur sa propre carte, par étage et par numéro — choisissez-en un pour voir ses photos",model:"Modèle",models:"modèles",sModels:"Modèles",unitsLabel:"Appartements"},
-es:{name:"Golden Ghazall",welcome:"Bienvenidos a Golden Ghazall — Inversión inmobiliaria",tag:"Inversión inmobiliaria · La dirección del lujo en Ajmán",vip:"Apartamentos hoteleros amueblados VIP de lujo",bTitle:"Nuestras residencias",bSub:"Residencias en las mejores zonas de Ajmán — elige un edificio para recorrer sus fotografías y descubrir su ubicación",view:"Pase, por favor",back:"Volver a las residencias",openMaps:"Abrir ubicación en Google Maps",studio:"Estudio",bhk1:"Un dormitorio",bhk2:"Dos dormitorios",photos:"fotos",building:"Edificio",apt:"Apartamento",apts:"apartamentos",sApartments:"Apartamentos",viewUnit:"Ver fotos",backBuilding:"Volver al edificio",unitsTitle:"Los apartamentos",unitsSub:"Cada apartamento en su propia tarjeta, por planta y número — elige uno para ver sus fotos",model:"Modelo",models:"modelos",sModels:"Modelos",unitsLabel:"Apartamentos"},
-zh:{name:"Golden Ghazall",welcome:"欢迎莅临 Golden Ghazall 房地产投资",tag:"房地产投资 · 阿治曼的奢华地标",vip:"豪华 VIP 酒店式精装公寓",bTitle:"我们的住宅楼宇",bSub:"阿治曼最佳地段的住宅 — 选择一栋，漫步于照片之中，探寻它的位置",view:"敬请入内参观",back:"返回住宅列表",openMaps:"在 Google 地图中打开位置",studio:"单间公寓",bhk1:"一居室",bhk2:"两居室",photos:"张照片",building:"楼",apt:"公寓",apts:"套公寓",sApartments:"套公寓",viewUnit:"查看照片",backBuilding:"返回楼宇",unitsTitle:"公寓",unitsSub:"每套公寓独立成卡，按楼层和房号排列——选择一套查看照片",model:"户型",models:"种户型",sModels:"种户型",unitsLabel:"公寓房号"},
-uk:{name:"Golden Ghazall",welcome:"Ласкаво просимо до Golden Ghazall — інвестиції в нерухомість",tag:"Інвестиції в нерухомість · Адреса розкоші в Аджмані",vip:"Розкішні мебльовані апартаменти VIP готельного типу",bTitle:"Наші резиденції",bSub:"Резиденції у найкращих районах Аджмана — оберіть будинок, щоб прогулятися його фотографіями та дізнатися розташування",view:"Завітайте всередину",back:"Назад до резиденцій",openMaps:"Відкрити в Google Maps",studio:"Студія",bhk1:"Одна спальня",bhk2:"Дві спальні",photos:"фото",building:"Будинок",apt:"Квартира",apts:"квартир",sApartments:"Квартир",viewUnit:"Дивитися фото",backBuilding:"Назад до будинку",unitsTitle:"Квартири",unitsSub:"Кожна квартира окремою карткою, за поверхами й номерами — оберіть, щоб переглянути фото",model:"Модель",models:"моделей",sModels:"Моделей",unitsLabel:"Квартири"}
+ar:{name:"الغزال الذهبي",owner:"موفق غزال",welcome:"أهلاً وسهلاً بكم في الغزال الذهبي للاستثمار العقاري",tag:"للاستثمار العقاري - عنوان الفخامة في عجمان",vip:"شقق مفروشة فندقية VIP فاخرة",bTitle:"صروحنا السكنية",bSub:"صروح في أرقى أحياء عجمان — تفضّل باختيار بناية لتجول في صورها وتكتشف موقعها",view:"تفضّل بالدخول",back:"العودة إلى الصروح",openMaps:"افتح الموقع في خرائط Google",studio:"استديو",bhk1:"غرفة وصالة",bhk2:"غرفتين وصالة",photos:"صورة",building:"بناية",apt:"شقة",apts:"شقة",sApartments:"شقق",viewUnit:"شاهد الصور",backBuilding:"العودة إلى البناية",unitsTitle:"الشقق",unitsSub:"كل شقة ببطاقتها، مرتبة حسب الطوابق والأرقام — اختر شقة لتجول في صورها",model:"نموذج",models:"نماذج",sModels:"نموذجًا",unitsLabel:"الشقق"},
+en:{name:"Golden Ghazall",owner:"Muwafaq Ghazal",welcome:"A warm welcome to Golden Ghazall Real Estate Investment",tag:"Real Estate Investment · The Address of Luxury in Ajman",vip:"Luxury VIP Furnished Hotel Apartments",bTitle:"Our Residences",bSub:"Residences in Ajman's finest districts — choose a building to wander through its photographs and discover its location",view:"Step inside",back:"Back to the residences",openMaps:"Open location in Google Maps",studio:"Studio",bhk1:"One bedroom",bhk2:"Two bedrooms",photos:"photos",building:"Building",apt:"Apartment",apts:"apartments",sApartments:"Apartments",viewUnit:"View photos",backBuilding:"Back to the building",unitsTitle:"The Apartments",unitsSub:"Each apartment on its own card, arranged by floor and number — choose one to browse its photos",model:"Model",models:"models",sModels:"Models",unitsLabel:"Apartments"},
+ru:{name:"Golden Ghazall",owner:"Мувафак Газаль",welcome:"Добро пожаловать в Golden Ghazall — инвестиции в недвижимость",tag:"Инвестиции в недвижимость · Адрес роскоши в Аджмане",vip:"Роскошные меблированные апартаменты VIP отельного типа",bTitle:"Наши резиденции",bSub:"Резиденции в лучших районах Аджмана — выберите здание, чтобы прогуляться по его фотографиям и узнать расположение",view:"Войдите внутрь",back:"Назад к резиденциям",openMaps:"Открыть в Google Maps",studio:"Студия",bhk1:"Одна спальня",bhk2:"Две спальни",photos:"фото",building:"Здание",apt:"Квартира",apts:"квартир",sApartments:"Квартир",viewUnit:"Смотреть фото",backBuilding:"Назад к зданию",unitsTitle:"Квартиры",unitsSub:"Каждая квартира отдельной карточкой, по этажам и номерам — выберите, чтобы посмотреть фото",model:"Модель",models:"моделей",sModels:"Моделей",unitsLabel:"Квартиры"},
+hi:{name:"Golden Ghazall",owner:"मुवाफ़क़ ग़ज़ाल",welcome:"Golden Ghazall रियल एस्टेट इन्वेस्टमेंट में आपका हार्दिक स्वागत है",tag:"रियल एस्टेट निवेश · अजमान में विलासिता का पता",vip:"शानदार VIP सुसज्जित होटल अपार्टमेंट",bTitle:"हमारे आवास",bSub:"अजमान के बेहतरीन इलाकों में आवास — तस्वीरों में घूमने और स्थान जानने के लिए एक इमारत चुनें",view:"अंदर पधारें",back:"आवासों पर वापस",openMaps:"Google Maps में स्थान खोलें",studio:"स्टूडियो",bhk1:"एक बेडरूम",bhk2:"दो बेडरूम",photos:"तस्वीरें",building:"इमारत",apt:"अपार्टमेंट",apts:"अपार्टमेंट",sApartments:"अपार्टमेंट",viewUnit:"तस्वीरें देखें",backBuilding:"इमारत पर वापस",unitsTitle:"अपार्टमेंट",unitsSub:"हर अपार्टमेंट अपने कार्ड पर, मंज़िल और नंबर के क्रम में — तस्वीरें देखने के लिए चुनें",model:"मॉडल",models:"मॉडल",sModels:"मॉडल",unitsLabel:"अपार्टमेंट"},
+ur:{name:"الغزال الذهبي",owner:"موفق غزال",welcome:"الغزال الذهبي رئیل اسٹیٹ انویسٹمنٹ میں خوش آمدید",tag:"ریل اسٹیٹ انویسٹمنٹ · عجمان میں شان و شوکت کا پتہ",vip:"شاندار VIP فرنشڈ ہوٹل اپارٹمنٹس",bTitle:"ہماری رہائش گاہیں",bSub:"عجمان کے بہترین علاقوں میں رہائش گاہیں — تصاویر کی سیر اور مقام جاننے کے لیے ایک عمارت منتخب کریں",view:"اندر تشریف لائیں",back:"رہائش گاہوں پر واپس",openMaps:"Google Maps میں مقام کھولیں",studio:"اسٹوڈیو",bhk1:"ایک بیڈروم",bhk2:"دو بیڈروم",photos:"تصاویر",building:"عمارت",apt:"اپارٹمنٹ",apts:"اپارٹمنٹس",sApartments:"اپارٹمنٹس",viewUnit:"تصاویر دیکھیں",backBuilding:"عمارت پر واپس",unitsTitle:"اپارٹمنٹس",unitsSub:"ہر اپارٹمنٹ اپنے کارڈ پر، منزل اور نمبر کی ترتیب سے — تصاویر دیکھنے کے لیے منتخب کریں",model:"ماڈل",models:"ماڈلز",sModels:"ماڈلز",unitsLabel:"اپارٹمنٹس"},
+fr:{name:"Golden Ghazall",owner:"Muwafaq Ghazal",welcome:"Bienvenue à Golden Ghazall — Investissement immobilier",tag:"Investissement immobilier · L'adresse du luxe à Ajman",vip:"Appartements hôteliers meublés VIP de luxe",bTitle:"Nos résidences",bSub:"Des résidences dans les plus beaux quartiers d'Ajman — choisissez un immeuble pour parcourir ses photographies et découvrir son emplacement",view:"Entrez, je vous prie",back:"Retour aux résidences",openMaps:"Ouvrir dans Google Maps",studio:"Studio",bhk1:"Une chambre",bhk2:"Deux chambres",photos:"photos",building:"Immeuble",apt:"Appartement",apts:"appartements",sApartments:"Appartements",viewUnit:"Voir les photos",backBuilding:"Retour à l'immeuble",unitsTitle:"Les appartements",unitsSub:"Chaque appartement sur sa propre carte, par étage et par numéro — choisissez-en un pour voir ses photos",model:"Modèle",models:"modèles",sModels:"Modèles",unitsLabel:"Appartements"},
+es:{name:"Golden Ghazall",owner:"Muwafaq Ghazal",welcome:"Bienvenidos a Golden Ghazall — Inversión inmobiliaria",tag:"Inversión inmobiliaria · La dirección del lujo en Ajmán",vip:"Apartamentos hoteleros amueblados VIP de lujo",bTitle:"Nuestras residencias",bSub:"Residencias en las mejores zonas de Ajmán — elige un edificio para recorrer sus fotografías y descubrir su ubicación",view:"Pase, por favor",back:"Volver a las residencias",openMaps:"Abrir ubicación en Google Maps",studio:"Estudio",bhk1:"Un dormitorio",bhk2:"Dos dormitorios",photos:"fotos",building:"Edificio",apt:"Apartamento",apts:"apartamentos",sApartments:"Apartamentos",viewUnit:"Ver fotos",backBuilding:"Volver al edificio",unitsTitle:"Los apartamentos",unitsSub:"Cada apartamento en su propia tarjeta, por planta y número — elige uno para ver sus fotos",model:"Modelo",models:"modelos",sModels:"Modelos",unitsLabel:"Apartamentos"},
+zh:{name:"Golden Ghazall",owner:"穆瓦法克·加扎尔",welcome:"欢迎莅临 Golden Ghazall 房地产投资",tag:"房地产投资 · 阿治曼的奢华地标",vip:"豪华 VIP 酒店式精装公寓",bTitle:"我们的住宅楼宇",bSub:"阿治曼最佳地段的住宅 — 选择一栋，漫步于照片之中，探寻它的位置",view:"敬请入内参观",back:"返回住宅列表",openMaps:"在 Google 地图中打开位置",studio:"单间公寓",bhk1:"一居室",bhk2:"两居室",photos:"张照片",building:"楼",apt:"公寓",apts:"套公寓",sApartments:"套公寓",viewUnit:"查看照片",backBuilding:"返回楼宇",unitsTitle:"公寓",unitsSub:"每套公寓独立成卡，按楼层和房号排列——选择一套查看照片",model:"户型",models:"种户型",sModels:"种户型",unitsLabel:"公寓房号"},
+uk:{name:"Golden Ghazall",owner:"Мувафак Ґазаль",welcome:"Ласкаво просимо до Golden Ghazall — інвестиції в нерухомість",tag:"Інвестиції в нерухомість · Адреса розкоші в Аджмані",vip:"Розкішні мебльовані апартаменти VIP готельного типу",bTitle:"Наші резиденції",bSub:"Резиденції у найкращих районах Аджмана — оберіть будинок, щоб прогулятися його фотографіями та дізнатися розташування",view:"Завітайте всередину",back:"Назад до резиденцій",openMaps:"Відкрити в Google Maps",studio:"Студія",bhk1:"Одна спальня",bhk2:"Дві спальні",photos:"фото",building:"Будинок",apt:"Квартира",apts:"квартир",sApartments:"Квартир",viewUnit:"Дивитися фото",backBuilding:"Назад до будинку",unitsTitle:"Квартири",unitsSub:"Кожна квартира окремою карткою, за поверхами й номерами — оберіть, щоб переглянути фото",model:"Модель",models:"моделей",sModels:"Моделей",unitsLabel:"Квартири"}
 };
 var BUILDINGS=[
 {slug:"arabiya",map:"https://maps.app.goo.gl/XJxR7CdDwUEwqbXV9?g_st=iwb",types:["1bhk","2bhk"],
@@ -484,6 +500,9 @@ function render(){
   document.documentElement.lang=lang;document.documentElement.dir=L.dir;
   document.getElementById("langSelect").value=lang;
   document.getElementById("brandName").textContent=t().name;
+  document.getElementById("brandOwner").textContent=t().owner;
+  document.getElementById("heroOwner").textContent=t().owner;
+  document.getElementById("footOwner").textContent=t().owner;
   document.getElementById("homeBackLbl").textContent=BACK[lang]||BACK.en;
   document.getElementById("lbBackLbl").textContent=BACK[lang]||BACK.en;
   document.getElementById("lbBackBtn").setAttribute("aria-label",BACK[lang]||BACK.en);
@@ -507,12 +526,34 @@ function render(){
   document.getElementById("project2Approx").textContent=PJ.approx;
   document.getElementById("project1Card").setAttribute("aria-label",PJ.p1);
   document.getElementById("project2Card").setAttribute("aria-label",PJ.p2);
-  document.getElementById("banners").innerHTML=BUILDINGS.map(function(b,i){
-    var types=typesText(b);
-    return '<button class="banner" data-slug="'+b.slug+'"><span class="ph"><img src="assets/ext-'+b.slug+'.jpg?v=20261225b" alt="'+esc(b.name[lang])+'" '+(i>1?'loading="lazy"':'')+'><span class="shade"></span><img class="wm" src="assets/emblem.png" alt="" aria-hidden="true"><span class="meta"><span class="idx">0'+(i+1)+' — '+esc(t().building)+'</span><h3 class="serif">'+esc(b.name[lang])+'</h3><div class="where">'+esc(b.area[lang])+' · '+esc(b.land[lang])+'</div><div class="types">'+esc(types)+'</div><span class="cta">'+esc(t().view)+'</span></span></span></button>';
-  }).join("");
-  Array.prototype.forEach.call(document.querySelectorAll(".banner"),function(el){el.addEventListener("click",function(){openBuilding(el.getAttribute("data-slug"))})});
+  renderBanners();
   if(current){if(currentUnit)renderUnit(current,currentUnit,currentUnitNo);else renderDetail(current)}
+}
+
+/* Building banners are built once; a language change only swaps their
+   text, so the photos are never re-decoded and the page stays smooth. */
+var bannersBuilt=false;
+function renderBanners(){
+  var wrap=document.getElementById("banners");
+  if(!bannersBuilt){
+    wrap.innerHTML=BUILDINGS.map(function(b,i){
+      return '<button class="banner" data-slug="'+b.slug+'"><span class="ph"><img src="assets/ext-'+b.slug+'.jpg?v=20261225b" alt="" loading="lazy" decoding="async" fetchpriority="low"><span class="shade"></span><img class="wm" src="assets/emblem.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"><span class="meta"><span class="idx"></span><h3 class="serif"></h3><div class="where"></div><div class="types"></div><span class="cta"></span></span></span></button>';
+    }).join("");
+    Array.prototype.forEach.call(wrap.querySelectorAll(".banner"),function(el){
+      el.addEventListener("click",function(){openBuilding(el.getAttribute("data-slug"))});
+      watchInView(el);
+    });
+    bannersBuilt=true;
+  }
+  Array.prototype.forEach.call(wrap.children,function(el,i){
+    var b=BUILDINGS[i];
+    el.querySelector(".ph>img").alt=b.name[lang];
+    el.querySelector(".idx").textContent="0"+(i+1)+" — "+t().building;
+    el.querySelector("h3").textContent=b.name[lang];
+    el.querySelector(".where").textContent=b.area[lang]+" · "+b.land[lang];
+    el.querySelector(".types").textContent=typesText(b);
+    el.querySelector(".cta").textContent=t().view;
+  });
 }
 function openBuilding(slug){navTo({view:"building",slug:slug,lang:lang})}
 function closeBuilding(){goBack()}
@@ -588,9 +629,9 @@ function unitNum(u){var n=parseInt(String(u).replace(/^[GM]/,""),10);return isNa
 var currentUnitNo=null;
 function renderDetail(b){
   var html='<div class="back-row"><button class="back-btn" id="backBtn"><span class="bk-arrow">‹</span>'+esc(t().back)+'</button><button class="share-btn" id="shareBtn">'+SHARE_ICON+esc(SHARE[lang]||SHARE.en)+'</button></div>'+
-  '<div class="d-hero"><div class="ph"><img id="dHeroImg" src="assets/ext-'+b.slug+'.jpg?v=20261225b" alt="'+esc(b.name[lang])+'"></div><div class="shade"></div><img class="wm" src="assets/emblem.png" alt="" aria-hidden="true"><div class="meta"><h2 class="serif">'+esc(b.name[lang])+'</h2><div class="where">'+esc(b.area[lang])+' · '+esc(b.land[lang])+'</div><div class="where">'+esc(typesText(b))+'</div></div></div>'+
+  '<div class="d-hero"><div class="ph"><img id="dHeroImg" src="assets/ext-'+b.slug+'.jpg?v=20261225b" alt="'+esc(b.name[lang])+'" decoding="async"></div><div class="shade"></div><img class="wm" src="assets/emblem.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"><div class="meta"><h2 class="serif">'+esc(b.name[lang])+'</h2><div class="where">'+esc(b.area[lang])+' · '+esc(b.land[lang])+'</div><div class="where">'+esc(typesText(b))+'</div><div class="where owner-line">'+esc(t().owner)+'</div></div></div>'+
   '<div class="d-wrap"><p class="d-desc">'+esc(DESCS[b.slug][lang])+'</p><p class="d-types serif">'+esc(typesText(b))+'</p>'+
-  '<a class="map-card" href="'+b.map+'" target="_blank" rel="noopener"><img src="assets/map-'+b.slug+'.jpg" alt="'+esc(b.name[lang])+' — '+esc(b.area[lang])+'" loading="lazy"><img class="wm" src="assets/emblem.png" alt="" aria-hidden="true"><span class="map-cta">📍 '+esc(t().openMaps)+'</span></a><div class="osm">© OpenStreetMap contributors</div>';
+  '<a class="map-card" href="'+b.map+'" target="_blank" rel="noopener"><img src="assets/map-'+b.slug+'.jpg" alt="'+esc(b.name[lang])+' — '+esc(b.area[lang])+'" loading="lazy" decoding="async" fetchpriority="low"><img class="wm" src="assets/emblem.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"><span class="map-cta">📍 '+esc(t().openMaps)+'</span></a><div class="osm">© OpenStreetMap contributors</div>';
   var models=modelsOf(b);
   var cards=[];
   models.forEach(function(m){m.units.forEach(function(u){cards.push({unit:u,model:m})})});
@@ -603,7 +644,7 @@ function renderDetail(b){
     html+='<div class="type-head"><h3 class="serif">'+esc(floorLabel(fk))+'</h3></div><div class="units-grid">'+
       inFloor.map(function(c){
         var m=c.model;
-        return '<button class="unit-card" data-unit="'+esc(c.unit)+'" data-model="'+esc(m.model)+'" data-type="'+m.type+'"><span class="ph"><img loading="lazy" src="assets/'+m.cover+'" alt="'+esc(b.name[lang])+' — '+esc(t().apt)+' '+esc(c.unit)+'"><img class="wm" src="assets/emblem.png" alt="" aria-hidden="true"></span><span class="u-meta"><span class="u-num serif">'+esc(t().apt)+' '+esc(c.unit)+'</span><span class="u-type">'+esc(typeLabel(m.type))+' · '+m.files.length+' '+esc(t().photos)+'</span><span class="u-cta">'+esc(t().viewUnit)+' ‹</span></span></button>';
+        return '<button class="unit-card" data-unit="'+esc(c.unit)+'" data-model="'+esc(m.model)+'" data-type="'+m.type+'"><span class="ph"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/'+m.cover+'" alt="'+esc(b.name[lang])+' — '+esc(t().apt)+' '+esc(c.unit)+'"><img class="wm" src="assets/emblem.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="u-meta"><span class="u-num serif">'+esc(t().apt)+' '+esc(c.unit)+'</span><span class="u-type">'+esc(typeLabel(m.type))+' · '+m.files.length+' '+esc(t().photos)+'</span><span class="u-cta">'+esc(t().viewUnit)+' ‹</span></span></button>';
       }).join("")+'</div>';
   });
   html+='</div>';
@@ -623,9 +664,9 @@ function renderUnit(b,m,unit){
   unit=unit||currentUnitNo||m.units[0];
   var title=b.name[lang]+" · "+t().apt+" "+unit;
   var html='<div class="back-row"><button class="back-btn" id="backBtn"><span class="bk-arrow">‹</span>'+esc(t().backBuilding)+' — '+esc(b.name[lang])+'</button><button class="share-btn" id="shareBtn">'+SHARE_ICON+esc(SHARE[lang]||SHARE.en)+'</button></div>'+
-  '<div class="d-hero"><div class="ph"><img id="dHeroImg" src="assets/'+m.cover+'" alt="'+esc(title)+'"></div><div class="shade"></div><img class="wm" src="assets/emblem.png" alt="" aria-hidden="true"><div class="meta"><h2 class="serif">'+esc(t().apt)+' '+esc(unit)+'</h2><div class="where">'+esc(b.name[lang])+' · '+esc(b.area[lang])+' · '+esc(b.land[lang])+'</div></div></div>'+
+  '<div class="d-hero"><div class="ph"><img id="dHeroImg" src="assets/'+m.cover+'" alt="'+esc(title)+'" decoding="async"></div><div class="shade"></div><img class="wm" src="assets/emblem.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"><div class="meta"><h2 class="serif">'+esc(t().apt)+' '+esc(unit)+'</h2><div class="where">'+esc(b.name[lang])+' · '+esc(b.area[lang])+' · '+esc(b.land[lang])+'</div><div class="where owner-line">'+esc(t().owner)+'</div></div></div>'+
   '<div class="d-wrap"><div class="type-head"><h3 class="serif">'+esc(typeLabel(m.type))+'</h3><span class="count">'+esc(t().model)+' '+esc(m.model)+' · '+m.files.length+' '+esc(t().photos)+'</span></div><div class="gallery">'+
-    m.files.map(function(f,i){return '<button data-i="'+i+'" aria-label="'+esc(title)+' '+(i+1)+'"><img loading="lazy" src="assets/'+f+'" alt="'+esc(title)+' — '+esc(typeLabel(m.type))+' '+(i+1)+'"><img class="wm" src="assets/emblem.png" alt="" aria-hidden="true"></button>'}).join("")+
+    m.files.map(function(f,i){return '<button data-i="'+i+'" aria-label="'+esc(title)+' '+(i+1)+'"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/'+f+'" alt="'+esc(title)+' — '+esc(typeLabel(m.type))+' '+(i+1)+'"><img class="wm" src="assets/emblem.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"></button>'}).join("")+
   '</div></div>';
   document.getElementById("detail").innerHTML=html;
   document.getElementById("backBtn").addEventListener("click",goBack);
@@ -653,7 +694,68 @@ function lbStep(d){lb.i=(lb.i+d+lb.list.length)%lb.list.length;lbShow();if(curSt
 function lbZoom(f){lb.scale=Math.min(5,Math.max(1,lb.scale*f));if(lb.scale===1){lb.tx=0;lb.ty=0}lbApply()}
 document.getElementById("project1Card").addEventListener("click",function(){var PJ=PROJECTS[lang]||PROJECTS.en;openLightbox(["assets/project1-a.jpg","assets/project1-b.jpg"],0,PJ.p1)});
 document.getElementById("project2Card").addEventListener("click",function(){var PJ=PROJECTS[lang]||PROJECTS.en;openLightbox(["assets/project2-render.jpg"],0,PJ.p2+" · "+PJ.approx)});
-(function(){var vs=document.querySelectorAll(".proj-video");Array.prototype.forEach.call(vs,function(v){v.muted=true;if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause()}else{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}})})();
+/* ===== Light loading: heavy media only when it is about to be seen =====
+   The project videos and slideshow photos carry data-src and download
+   nothing on the language screen. Each video starts loading when its
+   card nears the screen, plays only while visible on the front page,
+   and pauses off-screen, on detail pages and back on the language
+   screen. Posters keep the cards looking exactly as before. */
+var reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var inViewIO=null;
+function watchInView(el){
+  if(!("IntersectionObserver" in window)){el.classList.add("inview");return}
+  if(!inViewIO)inViewIO=new IntersectionObserver(function(es){
+    es.forEach(function(e){e.target.classList.toggle("inview",e.isIntersecting)});
+  },{rootMargin:"120px"});
+  inViewIO.observe(el);
+}
+Array.prototype.forEach.call(document.querySelectorAll(".project-card,.slideshow"),watchInView);
+var slidesStarted=false;
+function startSlideshow(){
+  if(slidesStarted)return;slidesStarted=true;
+  var box=document.querySelector(".slideshow");if(!box)return;
+  var slides=box.querySelectorAll(".slide");
+  Array.prototype.forEach.call(slides,function(im,i){
+    setTimeout(function(){if(!im.getAttribute("src"))im.src=im.getAttribute("data-src")},i*900);
+  });
+  box.classList.add("ss-on");
+}
+function maybeStartSlideshow(){
+  if(slidesStarted)return;
+  if(!document.getElementById("welcome").classList.contains("gone"))return;
+  if(document.getElementById("home").style.display==="none")return;
+  var box=document.querySelector(".slideshow");if(!box)return;
+  var r=box.getBoundingClientRect();
+  if(r.bottom>-420&&r.top<window.innerHeight+420)startSlideshow();
+}
+if("IntersectionObserver" in window){
+  var ssIO=new IntersectionObserver(function(){maybeStartSlideshow()},{rootMargin:"420px"});
+  ssIO.observe(document.querySelector(".slideshow"));
+}
+var projVideos=Array.prototype.slice.call(document.querySelectorAll(".proj-video"));
+projVideos.forEach(function(v){v.muted=true});
+function homeVisible(){
+  return document.getElementById("welcome").classList.contains("gone")
+    &&document.getElementById("home").style.display!=="none"
+    &&!document.getElementById("lightbox").classList.contains("open");
+}
+function updateVideos(){
+  projVideos.forEach(function(v){
+    var r=v.getBoundingClientRect();
+    var near=homeVisible()&&r.bottom>-520&&r.top<window.innerHeight+520;
+    var seen=homeVisible()&&r.bottom>0&&r.top<window.innerHeight;
+    if(near&&!reducedMotion&&!v.getAttribute("src")){v.src=v.getAttribute("data-src");v.load()}
+    if(seen&&!reducedMotion&&v.getAttribute("src")){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}
+    else if(!v.paused)v.pause();
+  });
+}
+var vidTick=false;
+function queueVideoUpdate(){
+  if(vidTick)return;vidTick=true;
+  requestAnimationFrame(function(){vidTick=false;updateVideos();maybeStartSlideshow()});
+}
+window.addEventListener("scroll",queueVideoUpdate,{passive:true});
+window.addEventListener("resize",queueVideoUpdate);
 document.getElementById("lbClose").addEventListener("click",closeLightbox);
 document.getElementById("lbBackBtn").addEventListener("click",closeLightbox);
 document.getElementById("homeBackBtn").addEventListener("click",function(){goBack()});
@@ -730,11 +832,13 @@ function applyState(st){
     if(st.under&&renderedKey!==st.underKey)applyState(st.under),curState=st;
     lb.list=st.list||[];lb.i=st.i||0;lb.cap=st.cap||"";
     lbEl.classList.add("open");document.body.style.overflow="hidden";lbShow();
+    queueVideoUpdate();
     return;
   }
   closeLightboxUI();
   if(st.view==="welcome"){
     document.getElementById("welcome").classList.remove("gone");
+    queueVideoUpdate();
     /* Reset so the descent replays next time the front page is entered. */
     document.getElementById("home").classList.remove("hero-in");
     return;
@@ -745,6 +849,7 @@ function applyState(st){
     /* Returning from the photo view: keep the page exactly as it was. */
     if(st.view==="home"){document.getElementById("detail").classList.remove("open");document.getElementById("home").style.display=""}
     else{document.getElementById("home").style.display="none";document.getElementById("detail").classList.add("open")}
+    queueVideoUpdate();
     return;
   }
   if(st.view==="home"){
@@ -763,6 +868,7 @@ function applyState(st){
     render();renderedKey=key;enterAnim(document.getElementById("detail"));
   }
   window.scrollTo(0,st.scroll||0);
+  queueVideoUpdate();
 }
 
 var toastTimer=null;
@@ -794,7 +900,7 @@ function fallbackCopy(text){
 function initFromHash(){
   var parts=location.hash.replace(/^#\/?/,"").split("/").filter(function(x){return x});
   var codes=LANGS.map(function(L){return L.code});
-  if(!parts.length||codes.indexOf(parts[0])<0){histReplace(curState);render();return}
+  if(!parts.length||codes.indexOf(parts[0])<0){histReplace(curState);return}
   lang=parts[0];
   var stack=[{view:"welcome",lang:lang},{view:"home",lang:lang}];
   var b=null,m=null;
