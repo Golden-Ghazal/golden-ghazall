@@ -13,17 +13,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip all parts into repo root
+      - name: Unzip sireen602 into assets
         run: |
-          for z in golden-ghazal-site-part1-of-3.zip golden-ghazal-site-part2-of-3.zip golden-ghazal-site-part3-of-3.zip; do
-            if [ -f "$z" ]; then echo "Unzipping $z"; unzip -o "$z"; fi
-          done
+          mkdir -p assets
+          if [ -f sireen602.zip ]; then
+            rm -rf /tmp/sireen602 && mkdir -p /tmp/sireen602
+            unzip -o sireen602.zip -d /tmp/sireen602
+            find /tmp/sireen602 -type f ! -path '*/__MACOSX/*' ! -name '.DS_Store' -exec cp -f {} assets/ \;
+            ls -la assets/u-sireen-602*
+            rm -f sireen602.zip
+          fi
           touch .nojekyll
-          ls -la
           ls -la assets || true
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Extract site assets from zip parts" && git push; fi
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Extract sireen602 assets into assets/" && git push; fi
