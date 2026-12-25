@@ -344,6 +344,9 @@ header{height:60px}
 .hero h1{line-height:1.7;padding:.02em .12em .22em;margin-top:-.38em;margin-bottom:-.34em;overflow:visible;background:linear-gradient(110deg,#c49a3a 0%,#e8c56e 28%,#fff3c4 50%,#e8c56e 72%,#c49a3a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hero .owner{font-family:"Tajawal",system-ui,sans-serif;font-weight:800;font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.7;margin-top:.1rem;letter-spacing:0;color:var(--gold2)}
 .hero .tagline{line-height:1.9;margin-top:.35rem;font-weight:500}
+.hero .phone{margin-top:.05rem;font-size:clamp(1.2rem,4vw,1.6rem);font-weight:700;letter-spacing:.06em;text-align:center;color:var(--gold2);text-shadow:0 2px 18px rgba(212,175,55,.35);unicode-bidi:isolate}
+#home.hero-in .hero .phone{animation:dropIn 1.35s cubic-bezier(.22,.8,.3,1) .70s both}
+@media (prefers-reduced-motion:reduce){#home.hero-in .hero .phone{animation:none!important}}
 /* Arabic hero title in extra-bold Tajawal: large, unmistakable dots on ب and ي */
 html[dir="rtl"] .hero h1{font-family:"Tajawal",system-ui,sans-serif;font-weight:800;letter-spacing:0}
 
@@ -389,6 +392,7 @@ html[dir="rtl"] header .brand .b-sub{letter-spacing:0}
     <p class="welcome serif" id="heroWelcome"></p>
     <h1 class="serif" id="heroTitle"></h1>
     <p class="owner serif" id="heroOwner">موفق غزال</p>
+    <p class="phone" dir="ltr">+971585800215</p>
     <p class="tagline" id="heroTag"></p>
     <p class="vip serif" id="heroVip"></p>
     <div class="slideshow" aria-hidden="true">
