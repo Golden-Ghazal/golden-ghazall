@@ -490,6 +490,24 @@ header .brand .b-sub::before,header .brand .b-sub::after{margin:0 .4em}
 /* Phone number + gold call icon on its right, inside a hollow gold rectangle outline */
 .logo-phone,.hero .phone{display:flex;align-items:center;justify-content:center;gap:.45em;width:fit-content;margin-inline:auto;padding:.30em .95em;border:1px solid rgba(212,175,55,.7);border-radius:2px;background:transparent;box-shadow:inset 0 0 0 1px rgba(7,6,5,.35),0 0 18px rgba(212,175,55,.12)}
 .logo-phone svg,.hero .phone svg{width:.95em;height:.95em;flex:none;color:#d4af37}
+
+/* ===== Building cards rise one by one, slowly, as they are reached =====
+   The old cardIn animation ran on load, behind the language screen, so it
+   was finished before anyone saw it. Now each building banner and each
+   project card starts lowered and transparent (only once JS is running,
+   hence .js-reveal) and rises into place the first time it scrolls into
+   view — one by one, staggered when several arrive together. The rise is
+   a transition on the card itself, so it never fights the photo's own
+   motion: the slow kenBurns zoom on the photo and the gold shine sweep
+   keep running, alive, during and after the rise. Once risen, a card
+   never hides again (scrolling back up, returning from a building page
+   or changing language cannot replay or flicker it), and .settled hands
+   the transform back to the quicker hover lift. */
+.js-reveal .banner,.js-reveal .project-card{animation:none;opacity:0;transform:translate3d(0,38px,0) scale(.994);backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:opacity,transform;transition:opacity 1.15s cubic-bezier(.22,.8,.3,1) var(--rise-delay,0s),transform 1.15s cubic-bezier(.22,.8,.3,1) var(--rise-delay,0s),border-color .35s,box-shadow .45s}
+.js-reveal .banner.risen,.js-reveal .project-card.risen{opacity:1;transform:translate3d(0,0,0)}
+.js-reveal .banner.settled,.js-reveal .project-card.settled{will-change:auto;transition:border-color .35s,box-shadow .45s,transform .45s cubic-bezier(.22,.8,.3,1)}
+.js-reveal .banner.settled:hover,.js-reveal .project-card.settled:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){.js-reveal .banner,.js-reveal .project-card{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
 </head>
 <body class="welcome-open">
@@ -672,6 +690,7 @@ function renderBanners(){
     Array.prototype.forEach.call(wrap.querySelectorAll(".banner"),function(el){
       el.addEventListener("click",function(){openBuilding(el.getAttribute("data-slug"))});
       watchInView(el);
+      watchReveal(el);
     });
     bannersBuilt=true;
   }
@@ -840,6 +859,32 @@ function watchInView(el){
   inViewIO.observe(el);
 }
 Array.prototype.forEach.call(document.querySelectorAll(".project-card,.slideshow"),watchInView);
+/* One-by-one rise: a card rises the first time it scrolls into view and
+   then stays risen for good, so nothing flickers or replays. Cards that
+   arrive in the same moment (the two project cards side by side, or a
+   fast scroll) are staggered 170ms apart so they still come up one by
+   one; a card reached on its own while scrolling rises at once. */
+document.documentElement.classList.add("js-reveal");
+var revealIO=null;
+function riseCard(el,delay){
+  if(el.classList.contains("risen"))return;
+  el.style.setProperty("--rise-delay",delay+"ms");
+  el.classList.add("risen");
+  setTimeout(function(){el.classList.add("settled")},delay+1250);
+}
+function watchReveal(el){
+  if(reducedMotion||!("IntersectionObserver" in window)){riseCard(el,0);el.classList.add("settled");return}
+  if(!revealIO)revealIO=new IntersectionObserver(function(es){
+    var arriving=es.filter(function(e){return e.isIntersecting});
+    arriving.forEach(function(e,i){
+      revealIO.unobserve(e.target);
+      riseCard(e.target,i*170);
+    });
+  },{rootMargin:"0px 0px -6% 0px",threshold:.08});
+  revealIO.observe(el);
+  el.addEventListener("focus",function(){riseCard(el,0)});
+}
+Array.prototype.forEach.call(document.querySelectorAll(".project-card"),watchReveal);
 var slidesStarted=false;
 function startSlideshow(){
   if(slidesStarted)return;slidesStarted=true;
