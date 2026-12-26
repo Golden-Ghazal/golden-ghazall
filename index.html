@@ -524,6 +524,37 @@ header .brand .b-sub::before,header .brand .b-sub::after{margin:0 .4em}
 .js-reveal .banner.settled,.js-reveal .project-card.settled{will-change:auto;transition:border-color .35s,box-shadow .45s,transform .45s cubic-bezier(.22,.8,.3,1)}
 .js-reveal .banner.settled:hover,.js-reveal .project-card.settled:hover{transform:translateY(-4px)}
 @media (prefers-reduced-motion:reduce){.js-reveal .banner,.js-reveal .project-card{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* ===== Language screen fits inside the gold frame =====
+   On phones the welcome column was taller than the screen: the emblem's
+   tower tip crossed the frame at the top and the last row of languages
+   fell below the frame at the bottom. Every block now scales with the
+   viewport height (dvh) as well as its width, so the whole column —
+   emblem tip to last language row — sits inside the double gold frame
+   without scrolling on a phone, with clear space inside the inner
+   border on all four sides. The frame itself is fixed to the viewport
+   (not the scrolling content), and if a very short screen still has to
+   scroll, the bottom padding brings the language grid to rest inside
+   the frame. Type sizes keep their tall line boxes, so the dots of
+   ب / ي stay fully painted. */
+#welcome::before{position:fixed;inset:12px}
+#welcome::after{position:fixed;inset:18px}
+#welcome{justify-content:center;justify-content:safe center;gap:clamp(.28rem,1dvh,.55rem);padding:30px 30px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#welcome .logo{height:min(200px,17.9dvh);max-width:66vw;margin-top:clamp(10px,1.9dvh,20px)}
+.logo-name{font-size:clamp(2.35rem,min(10vw,6.1dvh),4.4rem)}
+.logo-owner{font-size:clamp(1.45rem,min(5.8vw,3.6dvh),2.6rem)}
+.logo-phone{font-size:clamp(1rem,min(3.9vw,2.4dvh),1.5rem);padding:.24em .85em}
+#welcome .welcome-line{font-size:clamp(1.05rem,min(4.9vw,3dvh),2.1rem);line-height:1.7}
+#welcome .welcome-en{font-size:clamp(.66rem,min(2.6vw,1.7dvh),1.05rem);line-height:1.55;letter-spacing:.24em}
+#welcome .welcome-rule{margin:0 auto}
+#welcome .welcome-sub{font-size:clamp(.85rem,min(3.6vw,2.1dvh),.95rem)}
+.lang-grid{width:min(470px,100%);grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.4rem,1.1dvh,.6rem)}
+.lang-grid button{min-height:44px;padding:clamp(.5rem,1.5dvh,.85rem) .15rem;font-size:clamp(.9rem,min(4.1vw,2.2dvh),1.02rem)}
+@media (max-height:600px){
+#welcome{gap:.24rem;padding-top:26px;padding-bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#welcome .logo{height:min(150px,16.4dvh);margin-top:6px}
+.lang-grid button{min-height:40px}
+}
 </style>
 </head>
 <body class="welcome-open">
