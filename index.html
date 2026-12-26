@@ -6,6 +6,19 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>الغزال الذهبي للاستثمار العقاري | Golden Ghazal</title>
+<!-- Cache the emblem, the Kufi title font and every building photo from
+     the first moment, while the visitor is still on the language screen,
+     so the building cards are already downloaded and decoded when they
+     are scrolled to — same full-quality photos, same motion, no waiting
+     for a lazy load to start. Hrefs match the <img> URLs exactly
+     (query included) so each photo downloads only once. -->
+<link rel="preload" as="image" href="assets/emblem.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="assets/reem-kufi-ink-gold.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/ext-arabiya.jpg?v=20261225b">
+<link rel="preload" as="image" href="assets/ext-sireen.jpg?v=20261225b">
+<link rel="preload" as="image" href="assets/ext-muharmi.jpg?v=20261225b" fetchpriority="low">
+<link rel="preload" as="image" href="assets/ext-shaika.jpg?v=20261225b" fetchpriority="low">
+<link rel="preload" as="image" href="assets/ext-salti.jpg?v=20261225b" fetchpriority="low">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=El+Messiri:wght@400;500;600;700&family=Reem+Kufi+Ink&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
@@ -491,19 +504,22 @@ header .brand .b-sub::before,header .brand .b-sub::after{margin:0 .4em}
 .logo-phone,.hero .phone{display:flex;align-items:center;justify-content:center;gap:.45em;width:fit-content;margin-inline:auto;padding:.30em .95em;border:1px solid rgba(212,175,55,.7);border-radius:2px;background:transparent;box-shadow:inset 0 0 0 1px rgba(7,6,5,.35),0 0 18px rgba(212,175,55,.12)}
 .logo-phone svg,.hero .phone svg{width:.95em;height:.95em;flex:none;color:#d4af37}
 
-/* ===== Building cards rise one by one, slowly, as they are reached =====
+/* ===== Building cards rise as they are reached — fast, no delay =====
    The old cardIn animation ran on load, behind the language screen, so it
    was finished before anyone saw it. Now each building banner and each
    project card starts lowered and transparent (only once JS is running,
    hence .js-reveal) and rises into place the first time it scrolls into
-   view — one by one, staggered when several arrive together. The rise is
-   a transition on the card itself, so it never fights the photo's own
-   motion: the slow kenBurns zoom on the photo and the gold shine sweep
-   keep running, alive, during and after the rise. Once risen, a card
-   never hides again (scrolling back up, returning from a building page
-   or changing language cannot replay or flicker it), and .settled hands
-   the transform back to the quicker hover lift. */
-.js-reveal .banner,.js-reveal .project-card{animation:none;opacity:0;transform:translate3d(0,38px,0) scale(.994);backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:opacity,transform;transition:opacity 1.15s cubic-bezier(.22,.8,.3,1) var(--rise-delay,0s),transform 1.15s cubic-bezier(.22,.8,.3,1) var(--rise-delay,0s),border-color .35s,box-shadow .45s}
+   view. The rise keeps its full distance and easing but runs in just
+   over half a second with no stagger delay, and it starts a little
+   before the card reaches the screen, so the photo — preloaded and
+   cached from the language screen — is simply there, at once. The rise
+   is a transition on the card itself, so it never fights the photo's
+   own motion: the slow kenBurns zoom on the photo and the gold shine
+   sweep keep running, alive, during and after the rise. Once risen, a
+   card never hides again (scrolling back up, returning from a building
+   page or changing language cannot replay or flicker it), and .settled
+   hands the transform back to the quicker hover lift. */
+.js-reveal .banner,.js-reveal .project-card{animation:none;opacity:0;transform:translate3d(0,38px,0) scale(.994);backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:opacity,transform;transition:opacity .55s cubic-bezier(.22,.8,.3,1),transform .55s cubic-bezier(.22,.8,.3,1),border-color .35s,box-shadow .45s}
 .js-reveal .banner.risen,.js-reveal .project-card.risen{opacity:1;transform:translate3d(0,0,0)}
 .js-reveal .banner.settled,.js-reveal .project-card.settled{will-change:auto;transition:border-color .35s,box-shadow .45s,transform .45s cubic-bezier(.22,.8,.3,1)}
 .js-reveal .banner.settled:hover,.js-reveal .project-card.settled:hover{transform:translateY(-4px)}
@@ -685,12 +701,16 @@ function renderBanners(){
   var wrap=document.getElementById("banners");
   if(!bannersBuilt){
     wrap.innerHTML=BUILDINGS.map(function(b,i){
-      return '<button class="banner" data-slug="'+b.slug+'"><span class="ph"><img src="assets/ext-'+b.slug+'.jpg?v=20261225b" alt="" loading="lazy" decoding="async" fetchpriority="low"><span class="shade"></span><img class="wm" src="assets/emblem.webp" alt="" loading="lazy" decoding="async" aria-hidden="true"><span class="meta"><span class="idx"></span><h3 class="serif"></h3><div class="where"></div><div class="types"></div><span class="cta"></span></span></span></button>';
+      return '<button class="banner" data-slug="'+b.slug+'"><span class="ph"><img src="assets/ext-'+b.slug+'.jpg?v=20261225b" alt="" loading="eager" decoding="async" fetchpriority="'+(i<2?"high":"auto")+'"><span class="shade"></span><img class="wm" src="assets/emblem.webp" alt="" decoding="async" aria-hidden="true"><span class="meta"><span class="idx"></span><h3 class="serif"></h3><div class="where"></div><div class="types"></div><span class="cta"></span></span></span></button>';
     }).join("");
     Array.prototype.forEach.call(wrap.querySelectorAll(".banner"),function(el){
       el.addEventListener("click",function(){openBuilding(el.getAttribute("data-slug"))});
       watchInView(el);
       watchReveal(el);
+      /* Decode the preloaded photo now, behind the language screen, so
+         the first paint on scroll is the finished image, not a blank. */
+      var im=el.querySelector(".ph>img");
+      if(im&&im.decode){var dp=im.decode();if(dp&&dp.catch)dp.catch(function(){})}
     });
     bannersBuilt=true;
   }
@@ -843,12 +863,14 @@ function lbStep(d){lb.i=(lb.i+d+lb.list.length)%lb.list.length;lbShow();if(curSt
 function lbZoom(f){lb.scale=Math.min(5,Math.max(1,lb.scale*f));if(lb.scale===1){lb.tx=0;lb.ty=0}lbApply()}
 document.getElementById("project1Card").addEventListener("click",function(){var PJ=PROJECTS[lang]||PROJECTS.en;openLightbox(["assets/project1-a.jpg","assets/project1-b.jpg"],0,PJ.p1)});
 document.getElementById("project2Card").addEventListener("click",function(){var PJ=PROJECTS[lang]||PROJECTS.en;openLightbox(["assets/project2-render.jpg"],0,PJ.p2+" · "+PJ.approx)});
-/* ===== Light loading: heavy media only when it is about to be seen =====
-   The project videos and slideshow photos carry data-src and download
-   nothing on the language screen. Each video starts loading when its
-   card nears the screen, plays only while visible on the front page,
-   and pauses off-screen, on detail pages and back on the language
-   screen. Posters keep the cards looking exactly as before. */
+/* ===== Building photos cached early; videos only when near =====
+   The five building photos are preloaded in <head> and the banners are
+   built (and their photos decoded) while the visitor is still on the
+   language screen, so scrolling to a building never waits on a download.
+   Only the heavy project videos still wait: each starts loading when
+   its card nears the screen, plays only while visible on the front
+   page, and pauses off-screen, on detail pages and back on the
+   language screen. Posters keep the cards looking exactly as before. */
 var reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var inViewIO=null;
 function watchInView(el){
@@ -859,40 +881,41 @@ function watchInView(el){
   inViewIO.observe(el);
 }
 Array.prototype.forEach.call(document.querySelectorAll(".project-card,.slideshow"),watchInView);
-/* One-by-one rise: a card rises the first time it scrolls into view and
-   then stays risen for good, so nothing flickers or replays. Cards that
-   arrive in the same moment (the two project cards side by side, or a
-   fast scroll) are staggered 170ms apart so they still come up one by
-   one; a card reached on its own while scrolling rises at once. */
+/* Fast rise, no delay: a card rises the first time it nears the screen
+   (the root is extended below the viewport, so the rise is already
+   under way as the card arrives) and then stays risen for good, so
+   nothing flickers or replays. No stagger — every card starts at once. */
 document.documentElement.classList.add("js-reveal");
 var revealIO=null;
-function riseCard(el,delay){
+function riseCard(el){
   if(el.classList.contains("risen"))return;
-  el.style.setProperty("--rise-delay",delay+"ms");
   el.classList.add("risen");
-  setTimeout(function(){el.classList.add("settled")},delay+1250);
+  setTimeout(function(){el.classList.add("settled")},600);
 }
 function watchReveal(el){
-  if(reducedMotion||!("IntersectionObserver" in window)){riseCard(el,0);el.classList.add("settled");return}
+  if(reducedMotion||!("IntersectionObserver" in window)){riseCard(el);el.classList.add("settled");return}
   if(!revealIO)revealIO=new IntersectionObserver(function(es){
-    var arriving=es.filter(function(e){return e.isIntersecting});
-    arriving.forEach(function(e,i){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
       revealIO.unobserve(e.target);
-      riseCard(e.target,i*170);
+      riseCard(e.target);
     });
-  },{rootMargin:"0px 0px -6% 0px",threshold:.08});
+  },{rootMargin:"0px 0px 22% 0px",threshold:.01});
   revealIO.observe(el);
-  el.addEventListener("focus",function(){riseCard(el,0)});
+  el.addEventListener("focus",function(){riseCard(el)});
 }
 Array.prototype.forEach.call(document.querySelectorAll(".project-card"),watchReveal);
 var slidesStarted=false;
+/* Point every slide at its (preloaded) photo right away, on the language
+   screen, so the images are cached and decoded before the front page is
+   entered. The crossfade itself still only starts on entry (ss-on). */
+Array.prototype.forEach.call(document.querySelectorAll(".slideshow .slide"),function(im){
+  if(!im.getAttribute("src"))im.src=im.getAttribute("data-src");
+  if(im.decode){var dp=im.decode();if(dp&&dp.catch)dp.catch(function(){})}
+});
 function startSlideshow(){
   if(slidesStarted)return;slidesStarted=true;
   var box=document.querySelector(".slideshow");if(!box)return;
-  var slides=box.querySelectorAll(".slide");
-  Array.prototype.forEach.call(slides,function(im,i){
-    setTimeout(function(){if(!im.getAttribute("src"))im.src=im.getAttribute("data-src")},i*900);
-  });
   box.classList.add("ss-on");
 }
 function maybeStartSlideshow(){
@@ -1115,6 +1138,10 @@ function initFromHash(){
 }
 window.addEventListener("popstate",function(e){applyState(e.state)});
 if("scrollRestoration" in history)history.scrollRestoration="manual";
+/* Build the home page (building banners included) right away, behind the
+   language screen, so their preloaded photos decode during the language
+   choice and entering the front page is instant. */
+render();
 initFromHash();
 </script>
 </body>
