@@ -13,21 +13,48 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip font into assets
+      - name: Unzip site update
         run: |
+          set -e
+          if [ -f sireen-exact-update.zip ]; then
+            echo "Contents of sireen-exact-update.zip:"
+            unzip -l sireen-exact-update.zip
+            rm -rf /tmp/sireen && mkdir -p /tmp/sireen
+            unzip -o sireen-exact-update.zip -d /tmp/sireen
+            rm -rf /tmp/sireen/__MACOSX
+            find /tmp/sireen -name '.DS_Store' -delete
+            SRC=/tmp/sireen
+            TOP_COUNT=$(find /tmp/sireen -mindepth 1 -maxdepth 1 | wc -l)
+            if [ "$TOP_COUNT" -eq 1 ]; then
+              ONLY=$(find /tmp/sireen -mindepth 1 -maxdepth 1)
+              if [ -d "$ONLY" ] && [ -f "$ONLY/index.html" ]; then SRC="$ONLY"; fi
+            fi
+            echo "Extracting from: $SRC"
+            find "$SRC" -type f | sort
+            DIRS=$(find "$SRC" -mindepth 1 -type d | wc -l)
+            FILES=$(find "$SRC" -maxdepth 1 -type f | wc -l)
+            NON_IMAGE=$(find "$SRC" -maxdepth 1 -type f ! -iname '*.jpg' ! -iname '*.jpeg' ! -iname '*.png' ! -iname '*.webp' ! -iname '*.gif' ! -iname '*.svg' ! -iname '*.avif' | wc -l)
+            if [ ! -f "$SRC/index.html" ] && [ "$DIRS" -eq 0 ] && [ "$FILES" -gt 0 ] && [ "$NON_IMAGE" -eq 0 ]; then
+              mkdir -p assets
+              cp -f "$SRC"/* assets/
+            else
+              rsync -a --exclude='.github/' "$SRC"/ ./
+            fi
+            rm -f sireen-exact-update.zip
+          fi
           mkdir -p assets
           if [ -f font.zip ]; then
             rm -rf /tmp/font && mkdir -p /tmp/font
             unzip -o font.zip -d /tmp/font
             find /tmp/font -type f ! -path '*/__MACOSX/*' ! -name '.DS_Store' -exec cp -f {} assets/ \;
-            ls -la assets/reem-kufi-ink-gold.woff2
             rm -f font.zip
           fi
           touch .nojekyll
+          ls -la
           ls -la assets || true
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Extract font into assets/" && git push; fi
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Extract sireen update" && git push; fi
